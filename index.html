@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website Curriculum Vitae (CV) Profesional Devi Muawatul Mukaromah - Mahasiswi Informatika Universitas Siber Asia">
+    <title>Curriculum Vitae | Devi Muawatul Mukaromah</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8; /* Warna Biru Terang */
+            --accent-glow: rgba(56, 189, 248, 0.3);
+            --border: #334155;
+            --gradient: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%); /* Biru ke Ungu */
+        }
+
+        /* Styling Dasar */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { 
+            background-color: var(--bg-body); 
+            color: var(--text-main); 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            line-height: 1.6; 
+            overflow-x: hidden; 
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; position: relative; z-index: 10; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul, ol { list-style: none; }
+
+        /* Efek Blob Berwarna di Latar Belakang */
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.2; z-index: 1; }
+        .blob-1 { width: 400px; height: 400px; background: #38bdf8; top: -100px; right: -100px; }
+        .blob-2 { width: 350px; height: 350px; background: #a855f7; bottom: 200px; left: -100px; }
+
+        /* Header & Navigasi */
+        .header { background-color: rgba(30, 41, 59, 0.8); backdrop-filter: blur(10px); padding: 15px 0; position: fixed; width: 100%; top: 0; z-index: 1000; border-bottom: 1px solid var(--border); }
+        .navbar { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: 800; font-family: 'Outfit', sans-serif; }
+        .logo span { color: var(--accent); }
+        .nav-link { color: var(--text-muted); margin-left: 25px; font-weight: 600; font-size: 0.95rem; }
+        .nav-link:hover, .nav-link.active { color: var(--accent); }
+        .nav-link i { margin-right: 5px; }
+
+        /* Hero Section */
+        .hero-section { padding: 150px 0 80px; text-align: center; }
+        .badge { background: var(--accent-glow); color: var(--accent); padding: 5px 15px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; display: inline-block; margin-bottom: 15px; border: 1px solid var(--accent); }
+        h1 { font-family: 'Outfit', sans-serif; font-size: 3.5rem; font-weight: 800; margin-bottom: 10px; }
+        .highlight { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        h2 { color: var(--text-main); font-size: 1.5rem; font-weight: 400; margin-bottom: 20px; }
+        .hero-subtitle { color: var(--text-muted); max-width: 700px; margin: 0 auto 30px; font-size: 1.1rem; }
+        mark { background: none; color: var(--accent); font-weight: 600; }
+        
+        .hero-actions { display: flex; gap: 15px; justify-content: center; }
+        .btn { padding: 12px 30px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; transition: 0.3s; }
+        .btn-primary { background: var(--gradient); color: white; border: none; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(168, 85, 247, 0.4); }
+        .btn-secondary { background: var(--bg-card); color: white; border: 1px solid var(--border); }
+        .btn-secondary:hover { background: var(--border); border-color: var(--accent); }
+
+        
+        .hero-avatar-area { margin-top: 50px; position: relative; display: inline-block; }
+        .avatar-wrapper { position: relative; }
+        .avatar-img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 5px solid var(--bg-card); box-shadow: 0 0 0 5px var(--accent); position: relative; z-index: 10; }
+        .avatar-glow { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: var(--accent); filter: blur(30px); opacity: 0.5; z-index: 5; }
+
+        /* Section Styling Umum */
+        .section-padding { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.5rem; font-weight: 800; font-family: 'Outfit', sans-serif; color: white; margin-bottom: 10px; }
+        .title-underline { width: 80px; height: 4px; background: var(--gradient); margin: 0 auto; border-radius: 2px; }
+
+        /* Card Styling */
+        .data-diri-card, .portfolio-card { background-color: var(--bg-card); padding: 30px; border-radius: 12px; border: 1px solid var(--border); transition: 0.3s; }
+        .data-diri-card:hover, .portfolio-card:hover { border-color: var(--accent); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .data-diri-card h3 { color: var(--accent); margin-bottom: 20px; }
+
+        /* Tata Letak 'Tentang Saya' */
+        .about-grid-custom { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: start; }
+        .data-list { display: flex; flex-direction: column; gap: 15px; }
+        .data-item { display: flex; flex-direction: column; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+        .label { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .val { color: white; font-size: 1.1rem; }
+        .about-text { color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem; }
+        .about-meta { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; }
+        code { background: #000; color: #ff79c6; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+
+        /* Tabel Styling (Ketentuan g) */
+        .table-container { margin-bottom: 40px; }
+        .table-container h3 { color: white; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .table-container h3 i { color: var(--accent); }
+        .cv-table { width: 100%; border-collapse: collapse; background-color: var(--bg-card); border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+        .cv-table th { background-color: rgba(255,255,255,0.05); color: var(--accent); text-align: left; padding: 15px; font-weight: 700; text-transform: uppercase; font-size: 0.85rem; }
+        .cv-table td { padding: 15px; border-bottom: 1px solid var(--border); color: var(--text-main); }
+        .cv-table tbody tr:last-child td { border-bottom: none; }
+        .cv-table tbody tr:hover { background-color: rgba(255,255,255,0.02); }
+
+        /* List Styling (Ketentuan h) */
+        .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .skills-list-wrapper { background: var(--bg-card); padding: 30px; border-radius: 12px; border: 1px solid var(--border); }
+        .skills-list-wrapper h3 { color: white; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .skills-list-wrapper h3 i { color: var(--accent); }
+        .cv-list { display: flex; flex-direction: column; gap: 15px; }
+        .cv-list li { display: flex; align-items: start; gap: 10px; }
+        .unordered-list li::before { content: "✔️"; color: var(--accent); margin-top: 3px; }
+        .ordered-list { counter-reset: skill-counter; list-style: none; }
+        .ordered-list li { counter-increment: skill-counter; }
+        .ordered-list li::before { content: counter(skill-counter) "."; color: var(--accent); font-weight: 800; margin-top: 2px; }
+        .list-item-content strong { color: white; display: block; margin-bottom: 2px; }
+        .list-item-content span { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Portofolio Styling (Ketentuan f) */
+        .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .card-img-wrapper { position: relative; border-radius: 8px; overflow: hidden; margin-bottom: 20px; aspect-ratio: 16/9; background: #000; }
+        .portfolio-img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .portfolio-card:hover .portfolio-img { transform: scale(1.1); }
+        .card-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.8); display: flex; align-items: center; justify-content: center; opacity: 0; transition: 0.3s; backdrop-filter: blur(3px); }
+        .portfolio-card:hover .card-overlay { opacity: 1; }
+        .card-link { background: var(--bg-body); color: var(--accent); padding: 10px 20px; border-radius: 5px; font-weight: 700; border: 1px solid var(--accent); }
+        .card-link:hover { background: var(--accent); color: white; }
+        .card-info h3 { color: white; margin-bottom: 8px; }
+        .card-info p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px; }
+        .card-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+        .tag { background: rgba(255,255,255,0.05); color: var(--text-muted); padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+
+        /* Kontak Section */
+        .contact-container { text-align: center; }
+        .contact-card { background: var(--gradient); padding: 50px; border-radius: 20px; color: white; }
+        .contact-card h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; }
+        .contact-card p { max-width: 600px; margin: 0 auto 30px; opacity: 0.9; }
+        .contact-methods { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+        .contact-item { background: white; color: var(--bg-body); padding: 12px 25px; border-radius: 8px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+        .contact-item:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .contact-item i { color: #a855f7; font-size: 1.1rem; }
+
+        /* Footer */
+        .footer-bottom { padding: 30px 0; text-align: center; border-top: 1px solid var(--border); margin-top: 50px; }
+        .footer-bottom p { color: var(--text-muted); font-size: 0.9rem; }
+        .text-danger { color: #ef4444; }
+
+        /* Cegah bug Google Translate menghilangkan elemen nama */
+        .notranslate, [translate="no"] {
+            display: inline-block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+
+        /* Responsivitas (Biar bagus di HP) */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            .about-grid-custom, .skills-grid, .portfolio-grid { grid-template-columns: 1fr; gap: 30px; }
+            .hero-avatar-area { margin-top: 30px; }
+            .avatar-img { width: 180px; height: 180px; }
+        }
+        @media (max-width: 768px) {
+            .nav-menu { display: none; } /* Sembunyikan menu di HP demi kesederhanaan */
+            h1 { font-size: 2.2rem; }
+            .hero-section { padding-top: 120px; }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    
+    <header class="header">
+        <div class="container navbar">
+            <a href="#" class="logo notranslate" translate="no">DEVI<span>.CV</span></a>
+            <nav class="nav-menu">
+                <a href="#about" class="nav-link"><i class="fa-regular fa-user"></i> Tentang</a>
+                <a href="#experience" class="nav-link"><i class="fa-solid fa-graduation-cap"></i> Kualifikasi</a>
+                <a href="#skills" class="nav-link"><i class="fa-solid fa-code"></i> Keahlian</a>
+                <a href="#portfolio" class="nav-link"><i class="fa-regular fa-folder-open"></i> Portofolio</a>
+                <a href="#contact" class="nav-link"><i class="fa-regular fa-envelope"></i> Kontak</a>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero-section">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="badge">Informatika - Universitas Siber Asia</span>
+                <h1><span>Halo, Saya</span> <span class="highlight notranslate" translate="no">Devi Muawatul Mukaromah</span></h1>
+                <h2>Informatika Student & Multimedia Enthusiast</h2>
+                <p class="hero-subtitle">Membimbing ide visual dari multimedia menjadi produk web dengan logika pemrograman <mark>kreatif, aman, dan efisien</mark>.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Hubungi Saya</a>
+                    <a href="#portfolio" class="btn btn-secondary">Lihat Portofolio</a>
+                </div>
+            </div>
+            <div class="hero-avatar-area">
+                <div class="avatar-wrapper">
+                    <img src="foto_devi.jpeg" alt="Foto Profil Devi Muawatul Mukaromah" class="avatar-img">
+                    <div class="avatar-glow"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="about" class="about-section section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Data & Deskripsi Diri</h2>
+                <div class="title-underline"></div>
+            </div>
+            
+            <div class="about-grid-custom">
+                <div class="data-diri-card">
+                    <h3><i class="fa-solid fa-address-card"></i> Data Diri</h3>
+                    <div class="data-list">
+                        <div class="data-item">
+                            <span class="label">NIM</span>
+                            <span class="val"><strong>250401020056</strong></span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">Prodi</span>
+                            <span class="val">Informatika</span>
+                        </div>
+                        <div class="data-item">
+                            <span class="label">Email</span>
+                            <span class="val"><a href="mailto:dmuawatul@gmail.com">dmuawatul@gmail.com</a></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-info">
+                    <p class="about-text">
+                        <span>Halo, saya</span> <strong class="notranslate" translate="no">Devi Muawatul Mukaromah</strong>. <span>Saya adalah mahasiswi Informatika di Universitas Siber Asia yang berdedikasi dalam dunia teknologi. Saya memiliki latar belakang pendidikan di bidang</span> <em>Multimedia</em><span>, yang memberikan saya perspektif unik dalam menggabungkan estetika visual dengan logika pemrograman.</span>
+                    </p>
+                    
+                    <p class="about-text">
+                        Perjalanan akademis saya membimbing saya dari pendidikan multimedia hingga mendalami dunia informatika saat ini. Saya terus berkomitmen untuk belajar dan mengembangkan diri dalam bidang <mark>Web Development</mark> dan <mark>Cybersecurity</mark> guna memberikan solusi digital yang inovatif dengan memanfaatkan teknologi pemrograman seperti <code>HTML/PHP</code> serta manajemen data yang terstruktur.
+                    </p>
+                    
+                    <div class="about-meta">
+                        <small>Status: <strong>Mahasiswi S1 Aktif </strong></small>
+                        <small>Universitas: <strong>Universitas Siber Asia (UNSIA)</strong></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="experience" class="experience-section section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Riwayat Pendidikan & Aktivitas</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="table-container">
+                <h3><i class="fa-solid fa-graduation-cap"></i> Riwayat Pendidikan (Tabel 1)</h3>
+                <table class="cv-table">
+                    <thead>
+                        <tr>
+                            <th>Tahun</th>
+                            <th>Institusi</th>
+                            <th>Jurusan</th>
+                            <th>Status/Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2025 - Sekarang</td>
+                            <td>Universitas Siber Asia (UNSIA)</td>
+                            <td>Informatika</td>
+                            <td>Mahasiswi Aktif</td>
+                        </tr>
+                        <tr>
+                            <td>2024 - 2025</td>
+                            <td>Universitas Indraprasta PGRI (UNINDRA)</td>
+                            <td>Informatika</td>
+                            <td>Pindah Kuliah</td>
+                        </tr>
+                        <tr>
+                            <td>2013 - 2015</td>
+                            <td>SMK YAPIMDA</td>
+                            <td>Multimedia</td>
+                            <td>Lulus</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-container">
+                <h3><i class="fa-solid fa-laptop-code"></i> Pengalaman Praktikum & Proyek Akademik (Tabel 2)</h3>
+                <table class="cv-table">
+                    <thead>
+                        <tr>
+                            <th>Periode</th>
+                            <th>Aktivitas / Proyek</th>
+                            <th>Peran / Detail</th>
+                            <th>Fokus Pembelajaran</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026</td>
+                            <td>UTS Pemrograman Web (UTS Inventaris)</td>
+                            <td>Web Developer (PHP Native & MySQL)</td>
+                            <td>Membangun CRUD terstruktur dan manajemen database relasional.</td>
+                        </tr>
+                        <tr>
+                            <td>2015</td>
+                            <td>Proyek Ujian Nasional Multimedia Iklan Bahaya Rokok</td>
+                            <td>Desainer Grafis & Editor Video</td>
+                            <td>Membuat desain cover kaset dan video iklan bahaya rokok menggunakan Adobe Photoshop dan Adobe Premiere</td>  
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    <section id="skills" class="skills-section section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Keahlian & Bidang Fokus</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="skills-grid">
+                <div class="skills-list-wrapper">
+                    <h3><i class="fa-solid fa-star"></i> Skill Utama (List 1 - Unordered)</h3>
+                    <ul class="cv-list unordered-list">
+                        <li>
+                            <div class="list-item-content">
+                                <strong>Desain Grafis (Canva)</strong>
+                                <span>Membuat desain poster, banner, presentasi, dan konten media sosial.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="list-item-content">
+                                <strong>Editing Video (CapCut)</strong>
+                                <span>Melakukan penyuntingan video sederhana untuk tugas dan konten digital.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="list-item-content">
+                                <strong>Dasar Pemrograman Web</strong>
+                                <span>Mempelajari HTML, CSS, dan PHP untuk membangun website sederhana.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="list-item-content">
+                                <strong>Basis Data (PostgreSQL & pgAdmin)</strong>
+                                <span>Mempelajari pembuatan tabel, relasi data, dan pengelolaan database menggunakan PostgreSQL dan pgAdmin.</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="skills-list-wrapper">
+                    <h3><i class="fa-solid fa-list-check"></i> Alur Kerja Pengembangan Proyek (List 2 - Ordered)</h3>
+                    <ol class="cv-list ordered-list">
+                        <li>
+                            <div class="list-item-content">
+                                <strong>Pengembangan Web Dasar</strong>
+                                <span>Mempelajari pembuatan website menggunakan HTML, CSS, dan PHP.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="list-item-content">
+                                <strong>Basis Data PostgreSQL</strong>
+                                <span>Mempelajari perancangan database, relasi tabel, dan pengolahan data menggunakan PostgreSQL dan pgAdmin.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="list-item-content">
+                                <strong>Jaringan Komputer</strong>
+                                <span>Mempelajari konsep dasar komunikasi data dan sistem jaringan komputer.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="list-item-content">
+                                <strong>Multimedia Digital</strong>
+                                <span>Mengembangkan keterampilan desain grafis dan editing video menggunakan Canva dan CapCut.</span>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="portfolio" class="portfolio-section section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Portofolio & Karya</h2>
+                <div class="title-underline"></div>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600" alt="Aplikasi Web Inventaris Barang" class="portfolio-img">
+                        <div class="card-overlay">
+                            <a href="https://github.com" target="_blank" rel="noopener" class="card-link"><i class="fa-brands fa-github"></i> Lihat Code</a>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Aplikasi Inventaris Berbasis Web</h3>
+                        <p>Aplikasi web interaktif dengan sistem basis data relasional untuk mengelola stok barang (UTS Inventaris).</p>
+                        <div class="card-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">PHP</span>
+                            <span class="tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-card">
+                    <div class="card-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=600" alt="Desain Aset Kreatif Multimedia" class="portfolio-img">
+                        <div class="card-overlay">
+                            <a href="https://github.com" target="_blank" rel="noopener" class="card-link"><i class="fa-brands fa-github"></i> Lihat Code</a>
+                        </div>
+                    </div>
+                    <div class="card-info">
+                        <h3>Portofolio Visual & Desain Grafis</h3>
+                        <p>Kumpulan karya desain yang dibuat menggunakan Canva dan Adobe Photoshop, meliputi desain poster, cover kaset, dan media visual untuk kebutuhan akademik.</p>
+                        <div class="card-tags">
+                            <span class="tag">Design Graphics</span>
+                            <span class="tag">Canva</span>
+                            <span class="tag">Photoshop</span>
+                            <span class="tag">Editing Video</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="contact-section section-padding">
+        <div class="container contact-container">
+            <div class="contact-card">
+                <h2>Mari Terhubung!</h2>
+                <p>Silakan hubungi saya untuk kolaborasi proyek, diskusi perkuliahan, atau berbagi seputar teknologi.</p>
+                <div class="contact-methods">
+                    <a href="mailto:dmuawatul@gmail.com" class="contact-item">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>dmuawatul@gmail.com</span>
+                    </a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-item">
+                        <i class="fa-brands fa-linkedin"></i>
+                        <span>LinkedIn <span class="notranslate" translate="no">Devi</span></span>
+                    </a>
+                    <a href="https://github.com" target="_blank" rel="noopener" class="contact-item">
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub Repository</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer class="footer-bottom">
+        <div class="container">
+            <p><span>&copy; 2026</span> <span class="notranslate" translate="no">Devi Muawatul Mukaromah</span>. <span>Dibuat dengan</span> <i class="fa-solid fa-heart text-danger"></i> <span>untuk Tugas UTS Pemrograman Web UNSIA.</span></p>
+        </div>
+    </footer>
+</body>
+</html>
